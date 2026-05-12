@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino's Series Adventure</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #a8e6cf, #dcedc1);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #2d6a4f;
+      font-size: 40px;
+    }
+
+    .dino {
+      font-size: 80px;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 32px;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    input {
+      font-size: 24px;
+      padding: 10px;
+      width: 120px;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #74c69d;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      background-color: #52b788;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #40916c;
+    }
+
+    .message {
+      font-size: 24px;
+      margin-top: 20px;
+      min-height: 40px;
+    }
+
+    .score {
+      font-size: 22px;
+      color: #1b4332;
+      margin-top: 10px;
+    }
+
+    .stars {
+      font-size: 30px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="dino">🦖</div>
+    <h1>Dino's Series Adventure</h1>
+
+    <div class="question" id="question"></div>
+
+    <input type="number" id="answer" placeholder="Answer" />
+    <br />
+    <button onclick="checkAnswer()">Submit</button>
+
+    <div class="message" id="message"></div>
+    <div class="score">Score: <span id="score">0</span></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <script>
+    const correctSound = new Audio('https://www.soundjay.com/buttons/sounds/button-09.mp3');
+    const wrongSound = new Audio('https://www.soundjay.com/buttons/sounds/button-10.mp3');
+    let score = 0;
+
+    const questions = [
+      {
+        question: '(a) 17 + 18 + 19 + 20 + 21 + 22 + 23',
+        answer: 140,
+        lesson: 'Add the numbers one by one. You can also pair numbers to make adding easier!'
+      },
+      {
+        question: '(b) 100 + 102 + 104 + 106 + 108 + 110',
+        answer: 630,
+        lesson: 'These are even numbers increasing by 2. Add carefully step by step.'
+      },
+      {
+        question: 'John saves 5 fifty-cent coins in the first week, 6 in the second week, 7 in the third week, and so on. How many coins after 10 weeks?',
+        answer: 95,
+        lesson: 'The pattern increases by 1 each week. Add all the numbers from 5 to 14.'
+      }
+    ];
+
+    let currentQuestion = 0;
+
+    function generateQuestion() {
+      document.getElementById('question').innerHTML = `
+        <strong>Lesson:</strong><br>
+        ${questions[currentQuestion].lesson}
+        <br><br>
+        <strong>Question:</strong><br>
+        ${questions[currentQuestion].question}
+      `;
+
+      document.getElementById('answer').value = '';
+      document.getElementById('message').innerText = '';
+    }
+
+    function checkAnswer() {
+      const userAnswer = Number(document.getElementById('answer').value);
+      const correctAnswer = questions[currentQuestion].answer;
+
+      if (userAnswer === correctAnswer) {
+        score++;
+        document.getElementById('message').innerHTML = '🎉 Correct! Amazing job, Dino!';
+        document.getElementById('message').style.color = 'green';
+        correctSound.play();
+      } else {
+        document.getElementById('message').innerHTML = `❌ Not quite! The correct answer is ${correctAnswer}`;
+        document.getElementById('message').style.color = 'red';
+        wrongSound.play();
+      }
+
+      document.getElementById('score').innerText = score;
+      updateStars();
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        setTimeout(generateQuestion, 2500);
+      } else {
+        setTimeout(() => {
+          document.getElementById('question').innerHTML = '🏆 Great job finishing all the questions!';
+          document.getElementById('message').innerHTML = 'You completed Dino\'s Series Adventure!';
+        }, 2500);
+      }
+    }
+
+    function updateStars() {
+      let stars = '';
+
+      for (let i = 0; i < score; i++) {
+        stars += '⭐';
+      }
+
+      document.getElementById('stars').innerText = stars;
+    }
+
+    generateQuestion();
+  </script>
+</body>
+</html>
